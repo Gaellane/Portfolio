@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaëllane Andriantsoa — Développeuse &amp; Testeuse QA</title>
+<meta name="description" content="Portfolio de Gaëllane Andriantsoa, développeuse informatique (Bac+3) : backend, frontend, bases de données, API REST et tests qualité.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ PERSONNALISATION : change juste ces variables ============ */
+:root{
+  /* Palette moderne : blanc froid, bleu nuit, bleu électrique + une touche violette */
+  --paper:#F5F7FB;       /* fond (mode jour) */
+  --ink:#0B1020;         /* texte et blocs sombres (bleu nuit) */
+  --blue:#2F54F5;        /* accent (mode jour) */
+  --blue-light:#8EA2FF;  /* accent (mode nuit) */
+  --violet:#8B5CF6;      /* fin de dégradé (mode jour) */
+  --violet-light:#B8A6FF;/* fin de dégradé (mode nuit) */
+  --radius:22px;
+  --max:1200px;
+  --gutter:clamp(20px,5vw,64px);
+}
+/* Mode jour (par défaut) */
+:root,:root[data-theme="light"]{
+  --bg:var(--paper);
+  --fg:var(--ink);
+  --muted:#5E667C;
+  --line:rgba(11,16,32,.11);
+  --accent:var(--blue);
+  --accent-2:var(--violet);
+  --on-accent:#fff;
+  --panel:#E8ECF8;       /* surface douce pour certaines cartes */
+}
+/* Mode nuit */
+:root[data-theme="dark"]{
+  --bg:#090C16;
+  --fg:#EEF1FA;
+  --muted:#8B93AB;
+  --line:rgba(255,255,255,.1);
+  --accent:var(--blue-light);
+  --accent-2:var(--violet-light);
+  --on-accent:#090C16;
+  --panel:#121729;
+}
+/* ====================================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background .3s,color .3s}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:600;line-height:1.04;letter-spacing:-.035em}
+a{color:inherit}
+::selection{background:var(--accent);color:var(--on-accent)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+section{padding:96px 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+
+/* Titres de section */
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.head{margin-bottom:48px}
+.head h2{font-size:clamp(34px,4.6vw,60px);max-width:20ch}
+
+/* Navigation */
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{max-width:var(--max);margin:0 auto;height:72px;padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative}
+.logo{font-family:"Bricolage Grotesque";font-weight:600;font-size:19px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+nav ul{display:flex;gap:34px;list-style:none}
+nav ul a{text-decoration:none;font-size:15px;color:var(--muted);transition:color .2s}
+nav ul a:hover{color:var(--fg)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;display:grid;place-items:center;transition:border-color .2s}
+.icon-btn:hover{border-color:var(--fg)}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#theme .moon{display:none}
+:root[data-theme="dark"] #theme .sun{display:none}
+:root[data-theme="dark"] #theme .moon{display:block}
+.burger{display:none}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:500;font-size:15.5px;border:0;cursor:pointer;font-family:inherit;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:linear-gradient(100deg,var(--accent),var(--accent-2));color:var(--on-accent)}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.btn.small{padding:10px 20px;font-size:14px}
+
+/* Hero */
+.hero{padding:120px 0 112px}
+.status{display:inline-flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--muted);margin-bottom:40px;line-height:1.5}
+.status::before{content:"";flex:none;margin-top:7px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hero h1{font-size:clamp(46px,8.6vw,132px);max-width:13ch;letter-spacing:-.05em;line-height:.97}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero p.lead{font-size:clamp(18px,1.8vw,21px);color:var(--muted);max-width:56ch;margin:36px 0 48px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Chiffres */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:36px 28px 36px 0}
+.stat+.stat{padding-left:32px;border-left:1px solid var(--line)}
+.stat strong{display:block;font-family:"Bricolage Grotesque";font-weight:600;font-size:clamp(36px,4.4vw,56px);letter-spacing:-.04em;line-height:1}
+.stat span{display:block;margin-top:8px;color:var(--muted);font-size:15px}
+
+/* Projets : grille sobre */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}
+.proj{border-radius:var(--radius);padding:clamp(24px,2.8vw,36px);min-height:320px;display:flex;flex-direction:column;justify-content:space-between;gap:36px;border:1px solid var(--line);background:transparent;transition:border-color .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.proj:hover{border-color:var(--fg);transform:translateY(-4px)}
+.proj .top{display:flex;justify-content:space-between;align-items:flex-start}
+.proj .no{font-family:"Bricolage Grotesque";font-weight:500;font-size:15px;color:var(--muted)}
+.proj .go{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid currentColor;opacity:.55;font-size:18px;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.proj:hover .go{transform:rotate(45deg);opacity:1}
+.proj h3{font-size:clamp(24px,2.6vw,34px)}
+.proj p{margin-top:12px;max-width:48ch;font-size:15.5px;color:var(--muted)}
+.tech{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;list-style:none}
+.tech li{font-size:12.5px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+/* Deux cartes pleines pour le rythme */
+.proj.dark{background:var(--fg);border-color:var(--fg);color:var(--bg);background-image:radial-gradient(520px circle at 100% 0,rgba(47,84,245,.5),transparent 62%)}
+:root[data-theme="dark"] .proj.dark{background-image:radial-gradient(520px circle at 100% 0,rgba(142,162,255,.35),transparent 62%)}
+.proj.dark .no,.proj.dark p{color:color-mix(in srgb,var(--bg) 66%,var(--fg))}
+.proj.dark .tech li{border-color:color-mix(in srgb,var(--bg) 28%,var(--fg));color:color-mix(in srgb,var(--bg) 78%,var(--fg))}
+.proj.soft{background:var(--panel);border-color:transparent}
+.proj.soft:hover{border-color:var(--fg)}
+
+/* Compétences */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skill{padding:28px;border-radius:var(--radius);border:1px solid var(--line)}
+.skill h3{font-size:18px;letter-spacing:-.01em;margin-bottom:18px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.tags li{padding:6px 14px;border-radius:999px;font-size:14.5px;background:var(--panel);transition:background .2s,color .2s}
+.tags li:hover{background:var(--fg);color:var(--bg)}
+
+/* Parcours */
+.timeline{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:210px 1fr auto;gap:24px;padding:30px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row time{color:var(--muted);font-size:14.5px}
+.row h3{font-size:clamp(20px,2.1vw,26px)}
+.row p{color:var(--muted);font-size:15.5px;margin-top:6px;max-width:64ch}
+.row b{font-weight:400;font-size:14.5px;color:var(--muted);text-align:right}
+
+/* À propos */
+.about{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,88px);align-items:start}
+.about h2{font-size:clamp(34px,4.6vw,60px);position:sticky;top:120px}
+.about p{color:var(--muted);margin-bottom:18px;font-size:18px}
+.about p strong{color:var(--fg);font-weight:500}
+.about h3{font-family:Inter;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:36px 0 14px}
+
+/* Contact */
+.contact{position:relative;overflow:hidden;border-radius:32px;padding:clamp(30px,6vw,80px);background:var(--ink);color:var(--paper);display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(36px,6vw,80px);align-items:start;--soft:#A3ABC4;--edge:rgba(245,247,251,.18);background-image:radial-gradient(700px circle at 100% 0,rgba(47,84,245,.55),transparent 60%),radial-gradient(500px circle at 0 110%,rgba(139,92,246,.28),transparent 60%)}
+:root[data-theme="dark"] .contact{background-color:var(--panel);border:1px solid var(--line);color:var(--fg);--soft:#8B93AB;--edge:var(--line)}
+.contact h2{font-size:clamp(42px,6.2vw,88px);letter-spacing:-.05em}
+.contact h2 em{font-style:normal;color:var(--blue-light)}
+.contact .eyebrow{color:var(--soft)}
+.contact .eyebrow::before{background:var(--blue-light)}
+.contact .lead{color:var(--soft);max-width:40ch;margin:24px 0 36px;font-size:18px}
+.channels{list-style:none;border-top:1px solid var(--edge)}
+.channels a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--edge);text-decoration:none;transition:padding .3s,color .2s}
+.channels a:hover{padding-left:12px;color:var(--blue-light)}
+.channels a>div{min-width:0;overflow-wrap:anywhere}
+.channels small{display:block;color:var(--soft);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.channels .go{font-size:20px}
+.form{display:grid;gap:26px}
+.form label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.form input,.form textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--edge);color:inherit;font:inherit;font-size:17px;padding:8px 0 12px;border-radius:0;resize:vertical;transition:border-color .2s}
+.form input::placeholder,.form textarea::placeholder{color:var(--soft);opacity:.6}
+.form input:focus,.form textarea:focus{outline:none;border-bottom-color:var(--blue-light)}
+.form .btn{justify-self:start;background:var(--paper);color:var(--ink);font-size:16px;padding:16px 30px}
+.form .btn:hover{background:var(--blue-light);color:var(--ink)}
+:root[data-theme="dark"] .form .btn{background:var(--fg);color:var(--bg)}
+:root[data-theme="dark"] .form .btn:hover{background:var(--blue-light);color:var(--ink)}
+.form .btn:focus-visible{outline-color:var(--blue-light)}
+
+footer{padding:40px 0 48px;color:var(--muted);font-size:14.5px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer ul{display:flex;gap:24px;list-style:none}
+footer a{text-decoration:none}footer a:hover{color:var(--fg)}
+
+/* Apparition au scroll */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*70ms)}
+.reveal.in{opacity:1;transform:none}
+.proj.reveal.in{transition:opacity .7s,transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s;transition-delay:0s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (hover:none){.proj:hover{transform:none;border-color:var(--line)}.proj.dark:hover{border-color:var(--fg)}.channels a:hover{padding-left:0}}
+
+/* Tablette */
+@media (max-width:1000px){
+  .s7,.s5{grid-column:span 12}
+  .s6{grid-column:span 6}
+  .skills{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  section{padding:80px 0}
+  .burger{display:grid}
+  .nav-right .btn{display:none}
+  nav ul{position:absolute;left:var(--gutter);right:var(--gutter);top:76px;flex-direction:column;gap:0;padding:8px;border-radius:20px;background:var(--bg);border:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-8px);transition:all .25s}
+  header.open nav ul{opacity:1;visibility:visible;transform:none}
+  nav ul a{display:block;padding:14px 16px}
+  .hero{padding:80px 0 88px}
+  .about,.contact{grid-template-columns:1fr}
+  .about h2{position:static}
+  .row{grid-template-columns:1fr;gap:6px}
+  .row b{text-align:left;margin-top:6px}
+}
+/* Mobile */
+@media (max-width:640px){
+  body{font-size:16px}
+  :root{--radius:18px}
+  section{padding:64px 0}
+  .head{margin-bottom:32px}
+  .hero{padding:56px 0 64px}
+  .cta .btn{flex:1 1 100%;justify-content:center}
+  .stats{grid-template-columns:1fr}
+  .stat,.stat+.stat{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:20px 0;border-left:0}
+  .stat+.stat{border-top:1px solid var(--line)}
+  .stat strong{font-size:34px;flex:none}
+  .stat span{margin:0;text-align:right}
+  .s6{grid-column:span 12}
+  .proj{min-height:0}
+  .skills{grid-template-columns:1fr}
+  .row{padding:24px 0}
+  .contact{border-radius:24px}
+  .form .btn{justify-self:stretch;justify-content:center}
+  .form input,.form textarea{font-size:16px}
+  footer .wrap{flex-direction:column}
+}
+@media (max-width:380px){.hero h1{font-size:42px}}
+</style>
+<script>
+// Applique le thème avant l'affichage : choix mémorisé, sinon préférence du système
+(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t})();
+</script>
+</head>
+<body>
+
+<header id="header">
+  <nav aria-label="Navigation principale">
+    <a class="logo" href="#top"><i></i>Gaëllane A.</a>
+    <ul id="nav">
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#apropos">À propos</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" id="theme" type="button" aria-label="Basculer entre mode jour et mode nuit">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn small" href="#contact">Me contacter</a>
+      <button class="icon-btn burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="status">Disponible : poste ou freelance — Développeuse / Testeuse QA</div>
+      <h1>Je conçois des logiciels <em>fiables</em> et utiles.</h1>
+      <p class="lead">Gaëllane Andriantsoa, développeuse informatique (Bac+3) à Antananarivo. À l'aise en backend, frontend, bases de données et API REST, avec un vrai souci du détail et de la qualité des données.</p>
+      <div class="cta">
+        <a class="btn" href="#projets">Voir mes projets →</a>
+        <a class="btn ghost" href="#contact">Me contacter</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHIFFRES -->
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><strong>Bac+3</strong><span>en développement informatique</span></div>
+      <div class="stat"><strong>4 mois</strong><span>de stage sur SmartRH</span></div>
+      <div class="stat"><strong>2e place</strong><span>Ideathon IndabaX 2026</span></div>
+    </div>
+  </div>
+
+  <!-- PROJETS -->
+  <section id="projets">
+    <div class="wrap">
+      <div class="head reveal"><div class="eyebrow">Projets sélectionnés</div><h2>Travaux récents</h2></div>
+      <div class="bento">
+        <article class="proj dark s7 reveal">
+          <div class="top"><span class="no">01</span><span class="go" aria-hidden="true">↗</span></div>
+          <div>
+            <h3>SmartRH</h3>
+            <p>Application de gestion et de reporting RH développée en stage chez Ravinala Airports : tableaux de bord, traitements ETL, rôles et autorisations.</p>
+            <ul class="tech"><li>.NET 8</li><li>React</li><li>SQL Server</li></ul>
+          </div>
+        </article>
+        <article class="proj s5 reveal" style="--d:1">
+          <div class="top"><span class="no">02</span><span class="go" aria-hidden="true">↗</span></div>
+          <div>
+            <h3>Gestion d'une compagnie aérienne</h3>
+            <p>Automatisation des procédures de réservation et de paiement. Cheffe de projet : conception, règles métiers et coordination de l'équipe.</p>
+            <ul class="tech"><li>Projet d'équipe</li></ul>
+          </div>
+        </article>
+        <article class="proj soft s5 reveal">
+          <div class="top"><span class="no">03</span><span class="go" aria-hidden="true">↗</span></div>
+          <div>
+            <h3>Gestion d'une cantine d'entreprise</h3>
+            <p>Modules ventes, achats et stocks, avec leurs règles métiers.</p>
+            <ul class="tech"><li>Projet d'équipe</li><li>ERP</li></ul>
+          </div>
+        </article>
+        <article class="proj s7 reveal" style="--d:1">
+          <div class="top"><span class="no">04</span><span class="go" aria-hidden="true">↗</span></div>
+          <div>
+            <h3>Framework Web Java MVC</h3>
+            <p>Conception et développement d'un framework web MVC en Java, en tant que développeuse principale.</p>
+            <ul class="tech"><li>Java</li></ul>
+          </div>
+        </article>
+        <article class="proj s6 reveal">
+          <div class="top"><span class="no">05</span><span class="go" aria-hidden="true">↗</span></div>
+          <div>
+            <h3>Suivi des interventions routières</h3>
+            <p>Application de signalement, de planification et de clôture des chantiers de maintenance routière.</p>
+            <ul class="tech"><li>Projet académique</li></ul>
+          </div>
+        </article>
+        <article class="proj soft s6 reveal" style="--d:1">
+          <div class="top"><span class="no">06</span><span class="go" aria-hidden="true">↗</span></div>
+          <div>
+            <h3>Prédiction de loyers</h3>
+            <p>Entraînement et évaluation de modèles de régression pour prédire les loyers.</p>
+            <ul class="tech"><li>Python</li><li>Data</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+  <section id="competences">
+    <div class="wrap">
+      <div class="head reveal"><div class="eyebrow">Compétences techniques</div><h2>Ma boîte à outils</h2></div>
+      <div class="skills">
+        <div class="skill reveal"><h3>Langages</h3><ul class="tags"><li>C#</li><li>Java</li><li>JavaScript</li><li>Python</li><li>PHP</li><li>C</li><li>HTML</li><li>CSS</li></ul></div>
+        <div class="skill reveal" style="--d:1"><h3>Frameworks &amp; technologies</h3><ul class="tags"><li>.NET 8</li><li>Entity Framework Core</li><li>React</li><li>Spring</li><li>Laravel</li><li>Node.js</li></ul></div>
+        <div class="skill reveal" style="--d:2"><h3>Bases de données</h3><ul class="tags"><li>SQL Server</li><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li></ul></div>
+        <div class="skill reveal"><h3>API &amp; intégration</h3><ul class="tags"><li>API REST</li><li>Web Services</li><li>ETL</li><li>Sécurité (rôles &amp; autorisations)</li></ul></div>
+        <div class="skill reveal" style="--d:1"><h3>Qualité</h3><ul class="tags"><li>Contrôle des données importées</li><li>Évaluation de modèles</li><li>Rigueur</li></ul></div>
+        <div class="skill reveal" style="--d:2"><h3>Outils</h3><ul class="tags"><li>Git</li><li>Figma</li><li>GLPI</li><li>PrestaShop</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCOURS -->
+  <section id="parcours">
+    <div class="wrap">
+      <div class="head reveal"><div class="eyebrow">Parcours</div><h2>Expérience &amp; formation</h2></div>
+      <div class="timeline reveal">
+        <div class="row"><time>13 juil. – 20 nov. 2026</time><div><h3>Stagiaire en développement informatique</h3><p>Conception et développement de SmartRH : base de données SQL Server, backend .NET 8, frontend React, API REST, tableaux de bord RH et traitements ETL.</p></div><b>Ravinala Airports</b></div>
+        <div class="row"><time>2025 – 2026</time><div><h3>Cheffe de projet — projets d'équipe</h3><p>Conception des fonctionnalités, règles métiers et coordination des travaux de l'équipe.</p></div><b>IT University</b></div>
+        <div class="row"><time>2025</time><div><h3>Stage de découverte &amp; projet de développement</h3><p>Application de gestion des congés des employés ; observation des procédures de monitoring du réseau aérien.</p></div><b>ASECNA Antananarivo</b></div>
+        <div class="row"><time>2023 – 2026</time><div><h3>Formation en développement informatique (Bac+3)</h3><p>Hackathons internes, sélection aux hackathons 2025 – 2026.</p></div><b>IT University</b></div>
+        <div class="row"><time>2023</time><div><h3>Baccalauréat scientifique — mention Bien</h3></div><b>EPEPSAA</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section id="apropos">
+    <div class="wrap about">
+      <div class="reveal">
+        <div class="eyebrow">À propos</div>
+        <h2>Rigoureuse, autonome, curieuse.</h2>
+      </div>
+      <div class="reveal">
+        <p><strong>Bonjour, je suis Gaëllane.</strong> Je suis passionnée par la conception de solutions logicielles utiles et fiables, avec un souci du détail et de la qualité des données.</p>
+        <p>Je souhaite mettre mes compétences au service du développement et des tests qualité.</p>
+        <h3>Qualités</h3>
+        <ul class="tags"><li>Autonomie</li><li>Rigueur</li><li>Adaptation</li><li>Curiosité technique</li><li>Esprit d'analyse</li><li>Coordination d'équipe</li></ul>
+        <h3>Langues</h3>
+        <ul class="tags"><li>Malagasy — langue maternelle</li><li>Français — professionnel</li><li>Anglais — intermédiaire</li></ul>
+        <h3>Loisirs</h3>
+        <ul class="tags"><li>Art</li><li>Lecture</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div>
+          <div class="eyebrow">Contact</div>
+          <h2>Travaillons <em>ensemble</em> ?</h2>
+          <p class="lead">Je recherche un poste ou des missions en freelance en développement et tests QA. Écris-moi, je réponds avec plaisir.</p>
+          <ul class="channels">
+            <li><a href="mailto:gaellaneandriantsoa37@gmail.com"><div><small>Email</small>gaellaneandriantsoa37@gmail.com</div><span class="go" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/Gaellane" target="_blank" rel="noopener"><div><small>GitHub</small>github.com/Gaellane</div><span class="go" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <form class="form" id="contact-form">
+          <div><label for="f-nom">Nom</label><input id="f-nom" name="nom" type="text" placeholder="Ton nom" autocomplete="name" required></div>
+          <div><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" placeholder="ton@email.com" autocomplete="email" required></div>
+          <div><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4" placeholder="Parle-moi de ton projet ou de ton offre de poste" required></textarea></div>
+          <button class="btn" type="submit">Envoyer le message →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gaëllane Andriantsoa · Antananarivo, Madagascar</span>
+    <ul>
+      <li><a href="https://github.com/Gaellane" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="mailto:gaellaneandriantsoa37@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+// Maquette 100 % HTML : le contenu est écrit directement dans la page.
+// Le script ne gère que le confort : thème jour/nuit, menu mobile, apparition au scroll, formulaire.
+const header = document.getElementById('header');
+const burger = document.getElementById('burger');
+
+// Mode jour / nuit
+document.getElementById('theme').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch (e) {}
+});
+
+// Menu mobile
+const closeMenu = () => { header.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); };
+burger.addEventListener('click', () => burger.setAttribute('aria-expanded', header.classList.toggle('open')));
+document.querySelectorAll('#nav a').forEach((a) => a.addEventListener('click', closeMenu));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+document.addEventListener('click', (e) => { if (!header.contains(e.target)) closeMenu(); });
+matchMedia('(min-width: 901px)').addEventListener('change', closeMenu);
+
+// Formulaire : ouvre le client mail
+document.getElementById('contact-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const sujet = 'Contact depuis ton portfolio — ' + f.nom.value;
+  const corps = f.message.value + '\n\n' + f.nom.value + ' (' + f.email.value + ')';
+  location.href = 'mailto:gaellaneandriantsoa37@gmail.com?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps);
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Apparition au scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>

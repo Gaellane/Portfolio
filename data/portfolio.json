@@ -1,0 +1,309 @@
+{
+  "site": {
+    "lang": "fr",
+    "title": "Gaëllane Andriantsoa — Développeuse & Testeuse QA",
+    "description": "Portfolio de Gaëllane Andriantsoa, développeuse informatique (Bac+3) : backend, frontend, bases de données, API REST et tests qualité.",
+    "logo": "Gaëllane A.",
+    "location": "Antananarivo, Madagascar",
+    "owner": "Gaëllane Andriantsoa"
+  },
+  "nav": [
+    {
+      "label": "Projets",
+      "href": "#projets"
+    },
+    {
+      "label": "Compétences",
+      "href": "#competences"
+    },
+    {
+      "label": "Parcours",
+      "href": "#parcours"
+    },
+    {
+      "label": "À propos",
+      "href": "#apropos"
+    }
+  ],
+  "hero": {
+    "badge": "Disponible : poste ou freelance — Développeuse / Testeuse QA",
+    "title": "Je conçois des logiciels",
+    "highlight": "fiables",
+    "titleEnd": "et utiles.",
+    "text": "Gaëllane Andriantsoa, développeuse informatique (Bac+3) à Antananarivo. À l'aise en backend, frontend, bases de données et API REST, avec un vrai souci du détail et de la qualité des données.",
+    "primaryCta": {
+      "label": "Voir mes projets →",
+      "href": "#projets"
+    },
+    "secondaryCta": {
+      "label": "Me contacter",
+      "href": "#contact"
+    }
+  },
+  "stats": [
+    {
+      "value": "Bac+3",
+      "label": "en développement informatique"
+    },
+    {
+      "value": "Full-stack",
+      "label": ".NET 8 · React · SQL Server"
+    },
+    {
+      "value": "Cheffe de projet",
+      "label": "sur des projets d'équipe à IT University"
+    }
+  ],
+  "profile": {
+    "eyebrow": "Profil",
+    "title": "Derrière les projets.",
+    "text": "Développeuse à Antananarivo, j'aime transformer des besoins métier en logiciels clairs et fiables, et m'assurer qu'ils tiennent vraiment la route.",
+    "photo": "assets/photo.png",
+    "alt": "Portrait de Gaëllane Andriantsoa",
+    "facts": [
+      {
+        "label": "Localisation",
+        "value": "Antananarivo, Madagascar"
+      },
+      {
+        "label": "Formation",
+        "value": "Bac+3 en développement informatique"
+      },
+      {
+        "label": "Disponibilité",
+        "value": "Poste ou freelance"
+      },
+      {
+        "label": "Langues",
+        "value": "Malagasy, Français, Anglais"
+      }
+    ]
+  },
+  "projects": {
+    "eyebrow": "Projets sélectionnés",
+    "title": "Travaux récents",
+    "items": [
+      {
+        "title": "SmartRH",
+        "tech": ".NET 8 · React · SQL Server",
+        "description": "Application de gestion et de reporting RH développée en stage chez Ravinala Airports : tableaux de bord, traitements ETL, rôles et autorisations.",
+        "theme": "dark",
+        "link": ""
+      },
+      {
+        "title": "Gestion d'une compagnie aérienne",
+        "tech": "Projet d'équipe",
+        "description": "Automatisation des procédures de réservation et de paiement. Cheffe de projet : conception, règles métiers et coordination de l'équipe.",
+        "theme": "",
+        "link": ""
+      },
+      {
+        "title": "Gestion d'une cantine d'entreprise",
+        "tech": "Projet d'équipe · ERP",
+        "description": "Modules ventes, achats et stocks, avec leurs règles métiers.",
+        "theme": "soft",
+        "link": ""
+      },
+      {
+        "title": "Framework Web Java MVC",
+        "tech": "Java",
+        "description": "Conception et développement d'un framework web MVC en Java, en tant que développeuse principale.",
+        "theme": "",
+        "link": ""
+      },
+      {
+        "title": "Suivi des interventions routières",
+        "tech": "Projet académique",
+        "description": "Application de signalement, de planification et de clôture des chantiers de maintenance routière.",
+        "theme": "",
+        "link": ""
+      },
+      {
+        "title": "Prédiction de loyers",
+        "tech": "Python · Data",
+        "description": "Entraînement et évaluation de modèles de régression pour prédire les loyers.",
+        "theme": "soft",
+        "link": ""
+      }
+    ]
+  },
+  "skills": {
+    "eyebrow": "Compétences techniques",
+    "title": "Ma boîte à outils",
+    "groups": [
+      {
+        "name": "Langages",
+        "items": [
+          "C#",
+          "Java",
+          "JavaScript",
+          "Python",
+          "PHP",
+          "C",
+          "HTML",
+          "CSS"
+        ]
+      },
+      {
+        "name": "Frameworks & technologies",
+        "items": [
+          ".NET 8",
+          "Entity Framework Core",
+          "React",
+          "Spring",
+          "Laravel",
+          "Node.js"
+        ]
+      },
+      {
+        "name": "Bases de données",
+        "items": [
+          "SQL Server",
+          "MySQL",
+          "PostgreSQL",
+          "MongoDB"
+        ]
+      },
+      {
+        "name": "API & intégration",
+        "items": [
+          "API REST",
+          "Web Services",
+          "ETL",
+          "Sécurité (rôles & autorisations)"
+        ]
+      },
+      {
+        "name": "Qualité",
+        "items": [
+          "Contrôle des données importées",
+          "Évaluation de modèles",
+          "Rigueur"
+        ]
+      },
+      {
+        "name": "Outils",
+        "items": [
+          "Git",
+          "Figma",
+          "GLPI",
+          "PrestaShop"
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "eyebrow": "Parcours",
+    "title": "Expérience & formation",
+    "items": [
+      {
+        "date": "13 juil. – 20 nov. 2026",
+        "title": "Stagiaire en développement informatique",
+        "description": "Conception et développement de SmartRH : base de données SQL Server, backend .NET 8, frontend React, API REST, tableaux de bord RH et traitements ETL.",
+        "place": "Ravinala Airports"
+      },
+      {
+        "date": "2025 – 2026",
+        "title": "Cheffe de projet — projets d'équipe",
+        "description": "Conception des fonctionnalités, règles métiers et coordination des travaux de l'équipe.",
+        "place": "IT University"
+      },
+      {
+        "date": "2025",
+        "title": "Stage de découverte & projet de développement",
+        "description": "Application de gestion des congés des employés ; observation des procédures de monitoring du réseau aérien.",
+        "place": "ASECNA Antananarivo"
+      },
+      {
+        "date": "2023 – 2026",
+        "title": "Formation en développement informatique (Bac+3)",
+        "description": "Hackathons internes, sélection aux hackathons 2025 – 2026.",
+        "place": "IT University"
+      },
+      {
+        "date": "2023",
+        "title": "Baccalauréat scientifique — mention Bien",
+        "description": "",
+        "place": "EPEPSAA"
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "À propos",
+    "title": "Rigoureuse, autonome, curieuse.",
+    "paragraphs": [
+      "<strong>Bonjour, je suis Gaëllane.</strong> Je suis passionnée par la conception de solutions logicielles utiles et fiables, avec un souci du détail et de la qualité des données.",
+      "Je souhaite mettre mes compétences au service du développement et des tests qualité."
+    ],
+    "groups": [
+      {
+        "name": "Qualités",
+        "items": [
+          "Autonomie",
+          "Rigueur",
+          "Adaptation",
+          "Curiosité technique",
+          "Esprit d'analyse",
+          "Coordination d'équipe"
+        ]
+      },
+      {
+        "name": "Langues",
+        "items": [
+          "Malagasy — langue maternelle",
+          "Français — professionnel",
+          "Anglais — intermédiaire"
+        ]
+      },
+      {
+        "name": "Loisirs",
+        "items": [
+          "Art",
+          "Lecture"
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Travaillons",
+    "highlight": "ensemble",
+    "titleEnd": "?",
+    "lead": "Je recherche un poste ou des missions en freelance en développement et tests QA. Écris-moi, je réponds avec plaisir.",
+    "email": "gaellaneandriantsoa37@gmail.com",
+    "channels": [
+      {
+        "label": "Email",
+        "text": "gaellaneandriantsoa37@gmail.com",
+        "href": "mailto:gaellaneandriantsoa37@gmail.com"
+      },
+      {
+        "label": "GitHub",
+        "text": "github.com/Gaellane",
+        "href": "https://github.com/Gaellane"
+      }
+    ],
+    "form": {
+      "name": "Nom",
+      "namePlaceholder": "Ton nom",
+      "email": "Email",
+      "emailPlaceholder": "ton@email.com",
+      "message": "Message",
+      "messagePlaceholder": "Parle-moi de ton projet ou de ton offre de poste",
+      "submit": "Envoyer le message →",
+      "subject": "Contact depuis ton portfolio — "
+    }
+  },
+  "footer": {
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Gaellane"
+      },
+      {
+        "label": "Email",
+        "href": "mailto:gaellaneandriantsoa37@gmail.com"
+      }
+    ]
+  }
+}
