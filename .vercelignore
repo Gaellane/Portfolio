@@ -1,0 +1,4 @@
+# Fichiers qui ne doivent pas être publiés sur Vercel
+template/
+cv/
+README.md
